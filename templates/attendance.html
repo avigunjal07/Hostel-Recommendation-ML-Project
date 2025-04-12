@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance - HostelHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #1d3557;
+        }
+        form, table {
+            width: 100%;
+            margin-top: 24px;
+        }
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            width: calc(100% - 24px);
+            margin-bottom: 16px;
+        }
+        button {
+            background-color: #1d3557;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background-color: #457b9d;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 16px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e0e0e0;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #1d3557;
+            text-decoration: none;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 16px;
+            }
+            input, select, button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Manage Attendance</h2>
+        <form method="POST">
+            <input type="text" name="student_name" placeholder="Student Name" required>
+            <input type="date" name="date" required>
+            <select name="status">
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+            </select>
+            <button type="submit">Submit Attendance</button>
+        </form>
+        {% if records %}
+        <h3>Attendance Records</h3>
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+            {% for row in records %}
+            <tr>
+                <td>{{ row['Student Name'] }}</td>
+                <td>{{ row['Date'] }}</td>
+                <td>{{ row['Status'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+        <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

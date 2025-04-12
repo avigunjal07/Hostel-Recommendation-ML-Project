@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Your College</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #00b4db, #0083b0);
+            margin: 0;
+            color: white;
+        }
+
+        header, footer {
+            background-color: #222;
+            padding: 20px;
+            text-align: center;
+        }
+
+        main {
+            padding: 40px;
+            text-align: center;
+        }
+
+        select, button {
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: none;
+            margin-top: 20px;
+        }
+
+        select {
+            width: 300px;
+        }
+
+        button {
+            background-color: #ff5722;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #e64a19;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Hostel Recommendation System</h1>
+    </header>
+
+    <main>
+        <h2>Select Your College to Get Hostel Recommendations</h2>
+        <form method="POST" action="/recommendations">
+            <select name="college" required>
+                <option value="" disabled selected>Select a college</option>
+                {% for college in colleges %}
+                    <option value="{{ college }}">{{ college }}</option>
+                {% endfor %}
+            </select>
+            <br>
+            <button type="submit">Get Recommendations</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Hostel Recommender. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

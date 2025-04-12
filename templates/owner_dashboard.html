@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HostelHub Owner Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background-color: #3e8ef7;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2f3e4d;
+            padding: 30px 0;
+            color: white;
+            height: 100%;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 15px 30px;
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #3e8ef7;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .hostel-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        .hostel-card h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #3e8ef7;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            width: calc(100% - 250px);
+        }
+    </style>
+</head>
+<body>
+
+<header>HostelHub Owner Dashboard</header>
+
+<div class="sidebar">
+    <h2>HostelHub</h2>
+    <a href="{{ url_for('owner_dashboard') }}">🏠 Dashboard</a>
+    <a href="{{ url_for('add_hostel') }}">➕ Add Hostel</a>
+    <a href="{{ url_for('attendance') }}">📝 Manage Attendance</a>
+    <a href="{{ url_for('mess_details') }}">🍽️ Mess Details</a>
+    <a href="{{ url_for('room_details') }}">🛏️ Room Details</a>
+    <a href="{{ url_for('leave_details') }}">📅 Leave Details</a>
+    <a href="{{ url_for('logout') }}">🚪 Logout</a>
+</div>
+
+
+    <div class="main-content">
+        {% if hostels %}
+            <h2>Your Hostels</h2>
+            {% for hostel in hostels %}
+                <div class="hostel-card">
+                    <h3>{{ hostel['Hostel Name'] }}</h3>
+                    <p><strong>Location:</strong> {{ hostel['Location'] }}</p>
+                    <p><strong>Type:</strong> {{ hostel['Type'] }}</p>
+                    <p><strong>Phone:</strong> {{ hostel['Phone Number'] }}</p>
+                    <p><strong>AC/Non-AC:</strong> {{ hostel['AC/Non-AC'] }}</p>
+                    <p><strong>Monthly Rent:</strong> ₹{{ hostel['Monthly Rent (INR)'] }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>You haven't added any hostels yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="footer">
+    &copy; 2025 HostelHub. All rights reserved.
+</div>
+
+</body>
+</html>

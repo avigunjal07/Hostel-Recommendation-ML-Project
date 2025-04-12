@@ -1,0 +1,54 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hostel Recommendation System</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        input, button { margin: 5px; padding: 5px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>Hostel Recommendation System</h1>
+    <form method="POST">
+        <label>Preferred Review Score (3-5):</label><br>
+        <input type="number" name="review_score" step="0.1" min="3" max="5" required><br><br>
+
+        <label>Maximum Rent (INR):</label><br>
+        <input type="number" name="rent" required><br><br>
+
+        <label>Maximum Distance from College (km):</label><br>
+        <input type="number" name="distance" step="0.1" required><br><br>
+
+        <button type="submit">Get Recommendations</button>
+    </form>
+
+    {% if recommendations %}
+    <h2>Top Recommended Hostels</h2>
+    <table>
+        <tr>
+            <th>Hostel Name</th>
+            <th>College Area</th>
+            <th>Review Score</th>
+            <th>Rent (INR)</th>
+            <th>Distance (km)</th>
+            <th>Room Type</th>
+            <th>Food Available</th>
+        </tr>
+        {% for hostel in recommendations %}
+        <tr>
+            <td>{{ hostel['Hostel Name'] }}</td>
+            <td>{{ hostel['College Area'] }}</td>
+            <td>{{ hostel['Review Score'] }}</td>
+            <td>{{ hostel['Rent (INR/month)'] }}</td>
+            <td>{{ hostel['Distance (km)'] }}</td>
+            <td>{{ hostel['Room Type'] }}</td>
+            <td>{{ hostel['Food Available'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>

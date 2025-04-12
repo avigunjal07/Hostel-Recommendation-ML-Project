@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Room Details - HostelHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #eef2f3;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #264653;
+        }
+        form {
+            margin-top: 24px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #264653;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            width: 100%;
+            margin-top: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #2a9d8f;
+        }
+        .room-card {
+            background: #f1faee;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 24px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .room-card h4 {
+            margin: 0;
+            color: #1d3557;
+        }
+        .room-card ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #264653;
+            text-decoration: none;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Room Details</h2>
+        <form method="POST">
+            <input type="text" name="room_number" placeholder="Room Number" required>
+            <input type="number" name="capacity" placeholder="Capacity" required>
+            <input type="text" name="student_name" placeholder="Student Name (optional)">
+            <button type="submit">Add Room</button>
+        </form>
+        {% for room in rooms %}
+        <div class="room-card">
+            <h4>Room {{ room['Room Number'] }} (Capacity: {{ room['Capacity'] }})</h4>
+            <p><strong>Students:</strong></p>
+            <ul>
+                {% for student in room['Students'].split(',') %}
+                    {% if student %}
+                    <li>{{ student }}</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+        <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

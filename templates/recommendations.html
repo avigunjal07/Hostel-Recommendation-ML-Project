@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HostelHub - Recommendations</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ece9e6, #ffffff);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #ffffffcc;
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+        }
+        .top-right {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .top-right a {
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #ff7f50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        .top-right a:hover {
+            background-color: #ff6333;
+        }
+        .container {
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .card {
+            background: #ffffffcc;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 300px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.15);
+        }
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .card h3 {
+            margin: 15px 0 10px;
+            color: #222;
+        }
+        .card p {
+            font-size: 14px;
+            color: #555;
+        }
+        .card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #4e54c8;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .card a:hover {
+            background: #5d64e2;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>Recommended Hostels</header>
+    <div class="top-right">
+        <a href="/college_selection">← Back</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="container">
+        {% for hostel in hostels %}
+        <div class="card">
+            <img src="{{ hostel['Image'] if hostel['Image'] != 'Not Available' else '/static/default_hostel.jpg' }}" alt="Hostel Image">
+            <h3>{{ hostel['Hostel Name'] }}</h3>
+            <p><strong>Location:</strong> {{ hostel['Location'] }}</p>
+            <p><strong>Type:</strong> {{ hostel['Type'] }}</p>
+            <p><strong>Rent:</strong> ₹{{ hostel['Monthly Rent (INR)'] }}</p>
+            <a href="{{ url_for('hostel_detail', hostel_name=hostel['Hostel Name']) }}">View Details</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    <footer>&copy; 2025 HostelHub. All rights reserved.</footer>
+</body>
+</html>

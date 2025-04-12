@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ hostel['Hostel Name'] }} - HostelHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #d9afd9, #97d9e1);
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4b0082;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .top-right {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .top-right a {
+            text-decoration: none;
+            font-weight: bold;
+            background-color: #ff7f50;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        .top-right a:hover {
+            background-color: #ff6333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .hostel-info {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        .hostel-info img {
+            width: 300px;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        .details {
+            flex: 1;
+        }
+        .details p {
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .review-form textarea,
+        .review-form select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+            font-size: 15px;
+        }
+        .review-form button {
+            padding: 10px 20px;
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .review-form button:hover {
+            background-color: #321b63;
+        }
+        .review-list {
+            margin-top: 20px;
+        }
+        .review {
+            background: #f0f0f0;
+            padding: 12px 18px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .review strong {
+            color: #4b0082;
+        }
+        footer {
+            background-color: #4b0082;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header>HostelHub - {{ hostel['Hostel Name'] }}</header>
+    <div class="top-right">
+        <a href="/college_selection">← Back</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="container">
+        <div class="hostel-info">
+            <img src="{{ hostel['Image'] if hostel['Image'] != 'Not Available' else url_for('static', filename='default.jpg') }}" alt="Hostel Image">
+            <div class="details">
+                <p><strong>Location:</strong> {{ hostel['Location'] }}</p>
+                <p><strong>Type:</strong> {{ hostel['Type'] }}</p>
+                <p><strong>Phone:</strong> {{ hostel['Phone Number'] }}</p>
+                <p><strong>Email:</strong> {{ hostel['Email'] }}</p>
+                <p><strong>Rating:</strong> {{ hostel['Rating'] }}</p>
+                <p><strong>Facilities:</strong> {{ hostel['Facilities'] }}</p>
+                <p><strong>Monthly Rent:</strong> ₹{{ hostel['Monthly Rent (INR)'] }}</p>
+                <p><a href="{{ hostel['Google Maps URL'] }}" target="_blank">View on Map</a></p>
+                <p><a href="{{ hostel['Registration Form URL'] }}" target="_blank">Registration Form</a></p>
+            </div>
+        </div>
+
+        <h2>Submit Your Review</h2>
+        <form method="POST" class="review-form">
+            <textarea name="review" placeholder="Write your review here..." required></textarea>
+            <select name="rating" required>
+                <option value="">Rate the hostel</option>
+                <option value="5">⭐ 5 - Excellent</option>
+                <option value="4">⭐ 4 - Good</option>
+                <option value="3">⭐ 3 - Average</option>
+                <option value="2">⭐ 2 - Poor</option>
+                <option value="1">⭐ 1 - Very Poor</option>
+            </select>
+            <button type="submit">Submit Review</button>
+        </form>
+
+        <h2>Reviews</h2>
+        <div class="review-list">
+            {% for review in reviews %}
+            <div class="review">
+                <strong>{{ review['username'] }}</strong>: {{ review['review'] }} - ⭐ {{ review['rating'] }}
+            </div>
+            {% else %}
+            <p>No reviews yet. Be the first to review!</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <footer>&copy; 2025 HostelHub. All rights reserved.</footer>
+</body>
+</html>

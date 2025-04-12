@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leave Details - HostelHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #5c5470;
+        }
+        form {
+            margin-top: 24px;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #5c5470;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #3d3b4f;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+        th {
+            background-color: #eee;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #5c5470;
+            text-decoration: none;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Leave Details</h2>
+        <form method="POST">
+            <input type="text" name="student_name" placeholder="Student Name" required>
+            <input type="date" name="from_date" required>
+            <input type="date" name="to_date" required>
+            <input type="text" name="reason" placeholder="Reason for Leave" required>
+            <button type="submit">Submit Leave</button>
+        </form>
+        {% if leaves %}
+        <h3>Leave Records</h3>
+        <table>
+            <tr>
+                <th>Student Name</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Reason</th>
+            </tr>
+            {% for leave in leaves %}
+            <tr>
+                <td>{{ leave['Student Name'] }}</td>
+                <td>{{ leave['From'] }}</td>
+                <td>{{ leave['To'] }}</td>
+                <td>{{ leave['Reason'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% endif %}
+        <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>

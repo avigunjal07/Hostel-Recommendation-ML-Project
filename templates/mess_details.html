@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mess Details - HostelHub</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+        }
+        header {
+            background: #4b6cb7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            width: 200px;
+            background: #2c3e50;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 80px;
+        }
+        nav a {
+            display: block;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: #34495e;
+        }
+        main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            background-color: #4b6cb7;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+        th {
+            background-color: #ecf0f1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>HostelHub - Mess Details</h1>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('owner_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('add_hostel') }}">Add Hostel</a>
+        <a href="{{ url_for('attendance') }}">Manage Attendance</a>
+        <a href="{{ url_for('mess_details') }}">Mess Details</a>
+        <a href="{{ url_for('room_details') }}">Room Details</a>
+        <a href="{{ url_for('leave_details') }}">Leave Details</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <main>
+        <div class="card">
+            <h2>Add Mess Details</h2>
+            <form method="post">
+                <label>Hostel Name:</label>
+                <select name="hostel_name" required>
+                    {% for hostel in hostels %}
+                        <option value="{{ hostel }}">{{ hostel }}</option>
+                    {% endfor %}
+                </select>
+
+                <label>Mess Type:</label>
+                <select name="mess_type" required>
+                    <option value="Veg">Veg</option>
+                    <option value="Non-Veg">Non-Veg</option>
+                    <option value="Both">Both</option>
+                </select>
+
+                <label>Menu:</label>
+                <textarea name="menu" placeholder="Weekly or daily menu..." required></textarea>
+
+                <label>Timing:</label>
+                <input type="text" name="timing" placeholder="E.g. 7AM - 10AM / 7PM - 10PM" required>
+
+                <label>Cost per Month (INR):</label>
+                <input type="number" name="cost" placeholder="E.g. 2500" required>
+
+                <button type="submit">Add Mess Detail</button>
+            </form>
+        </div>
+
+        {% if mess_details %}
+        <div class="card" style="margin-top: 30px;">
+            <h2>Your Mess Details</h2>
+            <table>
+                <tr>
+                    <th>Hostel</th>
+                    <th>Mess Type</th>
+                    <th>Menu</th>
+                    <th>Timing</th>
+                    <th>Cost (INR)</th>
+                </tr>
+                {% for detail in mess_details %}
+                <tr>
+                    <td>{{ detail.hostel_name }}</td>
+                    <td>{{ detail.mess_type }}</td>
+                    <td>{{ detail.menu }}</td>
+                    <td>{{ detail.timing }}</td>
+                    <td>{{ detail.cost }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>

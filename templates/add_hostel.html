@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Hostel - HostelHub</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #0077b6;
+        }
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #023e8a;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0077b6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Hostel</h2>
+        <form method="POST">
+            <label>Hostel Name</label>
+            <input type="text" name="hostel_name" required>
+
+            <label>Location</label>
+            <input type="text" name="location" required>
+
+            <label>Type</label>
+            <select name="type" required>
+                <option value="Boys">Boys</option>
+                <option value="Girls">Girls</option>
+                <option value="Co-Ed">Co-Ed</option>
+            </select>
+
+            <label>Phone Number</label>
+            <input type="text" name="phone" required>
+
+            <label>Email</label>
+            <input type="email" name="email">
+
+            <label>Near College</label>
+            <input type="text" name="near_college" required>
+
+            <button type="submit">Add Hostel</button>
+        </form>
+        <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
+    </div>
+</body>
+</html>
