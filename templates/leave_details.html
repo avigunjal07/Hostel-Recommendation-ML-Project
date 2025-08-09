@@ -6,24 +6,50 @@
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
-            background-color: #f5f7fa;
             margin: 0;
-            padding: 0;
+            background-color: #f0f2f5;
         }
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
+        header {
+            background: #4b6cb7;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            width: 200px;
+            background: #2c3e50;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 80px;
+        }
+        nav a {
+            display: block;
+            padding: 15px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            background: #34495e;
+        }
+        main {
+            margin-left: 220px;
+            padding: 20px;
+        }
+        .card {
             background: white;
-            border-radius: 16px;
             padding: 24px;
+            border-radius: 16px;
             box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: auto;
         }
         h2 {
             text-align: center;
             color: #5c5470;
-        }
-        form {
-            margin-top: 24px;
+            margin-bottom: 20px;
         }
         input {
             width: 100%;
@@ -35,15 +61,20 @@
         button {
             background-color: #5c5470;
             color: white;
-            padding: 12px;
+            padding: 10px;
             border: none;
-            border-radius: 10px;
-            width: 100%;
+            border-radius: 8px;
             cursor: pointer;
             transition: 0.3s;
         }
         button:hover {
             background-color: #3d3b4f;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
         }
         table {
             width: 100%;
@@ -53,58 +84,89 @@
         th, td {
             border: 1px solid #ddd;
             padding: 12px;
+            text-align: center;
         }
         th {
             background-color: #eee;
         }
-        .back {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #5c5470;
-            text-decoration: none;
-        }
-        .back:hover {
-            text-decoration: underline;
-        }
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px;
+        @media (max-width: 768px) {
+            nav {
+                position: static;
+                width: 100%;
+                height: auto;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0;
+            }
+            nav a {
+                padding: 10px;
+            }
+            main {
+                margin-left: 0;
+                padding: 10px;
+            }
+            .card {
                 padding: 16px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>Leave Details</h2>
-        <form method="POST">
-            <input type="text" name="student_name" placeholder="Student Name" required>
-            <input type="date" name="from_date" required>
-            <input type="date" name="to_date" required>
-            <input type="text" name="reason" placeholder="Reason for Leave" required>
-            <button type="submit">Submit Leave</button>
-        </form>
-        {% if leaves %}
-        <h3>Leave Records</h3>
-        <table>
-            <tr>
-                <th>Student Name</th>
-                <th>From</th>
-                <th>To</th>
-                <th>Reason</th>
-            </tr>
-            {% for leave in leaves %}
-            <tr>
-                <td>{{ leave['Student Name'] }}</td>
-                <td>{{ leave['From'] }}</td>
-                <td>{{ leave['To'] }}</td>
-                <td>{{ leave['Reason'] }}</td>
-            </tr>
-            {% endfor %}
-        </table>
-        {% endif %}
-        <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
-    </div>
+    <header>
+        <h1>HostelHub - Leave Details</h1>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('owner_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('add_hostel') }}">Add Hostel</a>
+        <a href="{{ url_for('attendance') }}">Manage Attendance</a>
+        <a href="{{ url_for('mess_details') }}">Mess Details</a>
+        <a href="{{ url_for('room_details') }}">Room Details</a>
+        <a href="{{ url_for('leave_details') }}">Leave Details</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <main>
+        <div class="card">
+            <h2>Leave Details</h2>
+            <form method="POST">
+                <input type="text" name="student_name" placeholder="Student Name" required>
+                <input type="date" name="from_date" required>
+                <input type="date" name="to_date" required>
+                <input type="text" name="reason" placeholder="Reason for Leave" required>
+                <button type="submit">Submit Leave</button>
+            </form>
+
+            {% if leaves %}
+            <h3 style="margin-top: 30px;">Leave Records</h3>
+            <table>
+                <tr>
+                    <th>Student Name</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Reason</th>
+                    <th>Action</th>
+                </tr>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave['Student Name'] }}</td>
+                    <td>{{ leave['From'] }}</td>
+                    <td>{{ leave['To'] }}</td>
+                    <td>{{ leave['Reason'] }}</td>
+                    <td>
+                        <form method="POST" style="margin: 0;">
+                            <input type="hidden" name="delete" value="true">
+                            <input type="hidden" name="student_name" value="{{ leave['Student Name'] }}">
+                            <input type="hidden" name="from_date" value="{{ leave['From'] }}">
+                            <button type="submit" class="delete-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% endif %}
+        </div>
+    </main>
 </body>
 </html>

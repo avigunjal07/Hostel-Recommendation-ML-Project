@@ -6,76 +6,103 @@
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
-            background: #f8f9fa;
+            background: linear-gradient(to right, #e0f7fa, #ffffff);
             margin: 0;
             padding: 0;
         }
         .container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: white;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
         }
-        h2 {
+        h2, h3 {
             text-align: center;
             color: #1d3557;
         }
-        form, table {
-            width: 100%;
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
             margin-top: 24px;
         }
         input, select {
-            padding: 10px;
+            padding: 12px;
+            border-radius: 10px;
             border: 1px solid #ccc;
-            border-radius: 8px;
-            width: calc(100% - 24px);
-            margin-bottom: 16px;
+            font-size: 14px;
         }
         button {
+            grid-column: span 3;
+            padding: 14px;
+            font-weight: bold;
+            font-size: 16px;
             background-color: #1d3557;
             color: white;
-            padding: 10px;
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            width: 100%;
-            transition: background 0.3s ease;
+            transition: background 0.3s ease, transform 0.2s ease;
         }
         button:hover {
             background-color: #457b9d;
+            transform: scale(1.02);
         }
         table {
-            border-collapse: collapse;
             width: 100%;
-            margin-top: 16px;
+            border-collapse: collapse;
+            margin-top: 32px;
         }
         th, td {
-            border: 1px solid #ccc;
-            padding: 12px;
+            padding: 14px;
+            border: 1px solid #ddd;
             text-align: left;
         }
         th {
-            background-color: #e0e0e0;
+            background-color: #f1f1f1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
         }
         .back {
             display: block;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 24px;
             color: #1d3557;
             text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
         }
         .back:hover {
+            color: #0d1b2a;
             text-decoration: underline;
         }
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px;
-                padding: 16px;
+        .action-btn {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .action-btn:hover {
+            background-color: #e03939;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            form {
+                grid-template-columns: 1fr;
             }
-            input, select, button {
-                width: 100%;
+            button {
+                grid-column: span 1;
             }
         }
     </style>
@@ -86,12 +113,13 @@
         <form method="POST">
             <input type="text" name="student_name" placeholder="Student Name" required>
             <input type="date" name="date" required>
-            <select name="status">
+            <select name="status" required>
                 <option value="Present">Present</option>
                 <option value="Absent">Absent</option>
             </select>
             <button type="submit">Submit Attendance</button>
         </form>
+
         {% if records %}
         <h3>Attendance Records</h3>
         <table>
@@ -99,15 +127,23 @@
                 <th>Student Name</th>
                 <th>Date</th>
                 <th>Status</th>
+                <th>Actions</th>
             </tr>
             {% for row in records %}
             <tr>
                 <td>{{ row['Student Name'] }}</td>
                 <td>{{ row['Date'] }}</td>
                 <td>{{ row['Status'] }}</td>
+                <td>
+                    <a href="/edit_attendance/{{ row['ID'] }}" class="action-btn">Edit</a>
+                    <a href="/delete_attendance/{{ row['ID'] }}" class="action-btn">Delete</a>
+                </td>
             </tr>
             {% endfor %}
         </table>
+        <form action="/export_attendance" method="GET">
+            <button type="submit">Export to CSV</button>
+        </form>
         {% endif %}
         <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
     </div>

@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>HostelHub - Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -13,44 +18,121 @@
             align-items: center;
             height: 100vh;
         }
+
         .register-container {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 370px;
+            width: 380px;
             text-align: center;
-        }
-        .register-container h2 {
-            margin-bottom: 20px;
             color: #fff;
+            animation: fadeIn 0.7s ease-in-out;
         }
-        .register-container input, .register-container select {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
+
+        .register-container h2 {
+            margin-bottom: 24px;
+            font-size: 26px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .register-container input,
+        .register-container select {
+            width: 100%;
+            padding: 12px 12px 12px 36px;
             border: none;
-            border-radius: 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.3);
+            color: #000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .register-container input::placeholder {
+            color: #444;
+        }
+
+        .register-container input:focus {
+            outline: none;
             background: rgba(255,255,255,0.6);
         }
+
+        .register-container select {
+            color: #333;
+        }
+
         .register-container button {
-            background-color: #4e54c8;
+            margin-top: 10px;
+            background: linear-gradient(to right, #43cea2, #185a9d);
             color: white;
-            padding: 10px 20px;
+            padding: 12px;
+            width: 100%;
             border: none;
-            border-radius: 8px;
+            border-radius: 12px;
+            font-size: 16px;
             cursor: pointer;
-            transition: 0.3s ease-in-out;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
         }
+
         .register-container button:hover {
-            background-color: #3c3f99;
+            background: linear-gradient(to right, #11998e, #0c3c91);
         }
-        .register-container p a {
-            color: #fff;
+
+        .register-container p {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register-container a {
+            color: #ffffff;
+            font-weight: 600;
             text-decoration: underline;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            .register-container input,
+            .register-container select {
+                padding: 10px 10px 10px 34px;
+                font-size: 14px;
+            }
+
+            .register-container button {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .input-group i {
+                font-size: 13px;
+                left: 9px;
+            }
         }
     </style>
 </head>
@@ -58,13 +140,22 @@
     <div class="register-container">
         <h2>Create Your HostelHub Account</h2>
         <form method="POST" action="/register">
-            <select name="role" required>
-                <option value="" disabled selected>Select Role</option>
-                <option value="user">User</option>
-                <option value="owner">Hostel Owner</option>
-            </select>
-            <input type="text" name="username" placeholder="Enter Username" required>
-            <input type="password" name="password" placeholder="Enter Password" required>
+            <div class="input-group">
+                <i class="fas fa-user-tag"></i>
+                <select name="role" required>
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="user">User</option>
+                    <option value="owner">Hostel Owner</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Enter Username" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Enter Password" required>
+            </div>
             <button type="submit">Register</button>
         </form>
         <p>Already have an account? <a href="/login">Login here</a></p>

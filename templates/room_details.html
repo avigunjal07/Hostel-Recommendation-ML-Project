@@ -61,6 +61,22 @@
             margin: 8px 0 0 0;
             padding-left: 18px;
         }
+        .actions {
+            margin-top: 12px;
+            text-align: right;
+        }
+        .actions button {
+            background-color: #ff4d4d;
+            padding: 8px 16px;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .actions button:hover {
+            background-color: #e03939;
+        }
         .back {
             display: block;
             text-align: center;
@@ -88,6 +104,7 @@
             <input type="text" name="student_name" placeholder="Student Name (optional)">
             <button type="submit">Add Room</button>
         </form>
+
         {% for room in rooms %}
         <div class="room-card">
             <h4>Room {{ room['Room Number'] }} (Capacity: {{ room['Capacity'] }})</h4>
@@ -99,8 +116,13 @@
                     {% endif %}
                 {% endfor %}
             </ul>
+            <div class="actions">
+                <a href="/edit_room/{{ room['Room Number'] }}" class="actions-btn">Edit</a>
+                <a href="/delete_room/{{ room['Room Number'] }}" class="actions-btn">Delete</a>
+            </div>
         </div>
         {% endfor %}
+
         <a href="/owner_dashboard" class="back">← Back to Dashboard</a>
     </div>
 </body>

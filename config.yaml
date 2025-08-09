@@ -1,0 +1,38 @@
+# config.yaml
+
+project:
+  name: HostelHub
+  version: 1.0
+
+dataset:
+  path: data/hostels.csv
+  reviews_path: data/reviews.csv
+  attendance_path: data/attendance.csv
+  mess_details_path: data/mess_details.csv
+  room_details_path: data/room_details.csv
+
+model:
+  type: content_based
+  vectorizer: tfidf
+  features:
+    - AC/Non-AC
+    - WiFi
+    - CCTV
+    - Rating
+    - Distance from College
+    - Room Sharing
+    - Monthly Rent (INR)
+
+recommendation:
+  num_results: 10
+  similarity_metric: cosine
+
+ui:
+  theme: glassmorphism
+  branding: HostelHub
+  default_hostel_image: assets/default_hostel.jpg
+
+logging:
+  level: info
+  save_logs: true
+  log_path: logs/recommender.log

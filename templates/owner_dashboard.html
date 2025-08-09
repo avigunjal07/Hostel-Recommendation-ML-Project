@@ -4,32 +4,49 @@
     <meta charset="UTF-8">
     <title>HostelHub Owner Dashboard</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f4f6f8;
+            background: #e9f0f7;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         header {
-            background-color: #3e8ef7;
+            background: linear-gradient(135deg, #3e8ef7, #6a9dfc);
             padding: 20px;
             color: white;
             text-align: center;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: bold;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         .container {
             display: flex;
-            height: 100vh;
+            flex: 1;
         }
 
         .sidebar {
             width: 250px;
-            background-color: #2f3e4d;
-            padding: 30px 0;
-            color: white;
-            height: 100%;
+            background: #2f3e4d;
+            padding-top: 30px;
+            height: calc(100vh - 80px); /* Adjusted height based on header/footer */
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 22px;
         }
 
         .sidebar a {
@@ -38,6 +55,7 @@
             color: white;
             text-decoration: none;
             transition: background 0.3s;
+            font-size: 16px;
         }
 
         .sidebar a:hover {
@@ -46,21 +64,37 @@
 
         .main-content {
             flex: 1;
-            padding: 30px;
+            padding: 40px;
             overflow-y: auto;
         }
 
+        .main-content h2 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+
         .hostel-card {
-            background: white;
-            padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .hostel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
         }
 
         .hostel-card h3 {
             margin-top: 0;
-            color: #333;
+            color: #2f3e4d;
+        }
+
+        .hostel-card p {
+            color: #555;
+            margin: 6px 0;
         }
 
         .footer {
@@ -68,9 +102,30 @@
             padding: 15px;
             background: #3e8ef7;
             color: white;
-            position: fixed;
+            font-size: 14px;
+            position: relative;
             bottom: 0;
-            width: calc(100% - 250px);
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+            .hostel-card {
+                padding: 18px;
+            }
         }
     </style>
 </head>
@@ -78,17 +133,17 @@
 
 <header>HostelHub Owner Dashboard</header>
 
-<div class="sidebar">
-    <h2>HostelHub</h2>
-    <a href="{{ url_for('owner_dashboard') }}">🏠 Dashboard</a>
-    <a href="{{ url_for('add_hostel') }}">➕ Add Hostel</a>
-    <a href="{{ url_for('attendance') }}">📝 Manage Attendance</a>
-    <a href="{{ url_for('mess_details') }}">🍽️ Mess Details</a>
-    <a href="{{ url_for('room_details') }}">🛏️ Room Details</a>
-    <a href="{{ url_for('leave_details') }}">📅 Leave Details</a>
-    <a href="{{ url_for('logout') }}">🚪 Logout</a>
-</div>
-
+<div class="container">
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+        <a href="{{ url_for('owner_dashboard') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('add_hostel') }}">➕ Add Hostel</a>
+        <a href="{{ url_for('attendance') }}">📝 Manage Attendance</a>
+        <a href="{{ url_for('mess_details') }}">🍽️ Mess Details</a>
+        <a href="{{ url_for('room_details') }}">🛏️ Room Details</a>
+        <a href="{{ url_for('leave_details') }}">📅 Leave Details</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
 
     <div class="main-content">
         {% if hostels %}
@@ -102,15 +157,27 @@
                     <p><strong>AC/Non-AC:</strong> {{ hostel['AC/Non-AC'] }}</p>
                     <p><strong>Monthly Rent:</strong> ₹{{ hostel['Monthly Rent (INR)'] }}</p>
                 </div>
+
             {% endfor %}
         {% else %}
             <p>You haven't added any hostels yet.</p>
         {% endif %}
+        {% for hostel in hostels %}
+    <div class="hostel-card">
+        <h3>{{ hostel['Hostel Name'] }}</h3>
+        <!-- Other hostel details here -->
+        <form method="POST" action="{{ url_for('delete_hostel', hostel_name=hostel['Hostel Name']) }}">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+{% endfor %}
+
     </div>
 </div>
 
 <div class="footer">
-    &copy; 2025 HostelHub. All rights reserved.
+    &copy; Made by Infinity Coders-HostelHub. All rights reserved. |
+        <a href="/about">About Us</a>
 </div>
 
 </body>

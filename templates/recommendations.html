@@ -4,11 +4,18 @@
     <meta charset="UTF-8">
     <title>HostelHub - Recommendations</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
         body {
             font-family: 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #ece9e6, #ffffff);
-            margin: 0;
-            padding: 0;
+            display: flex;
+            flex-direction: column;
         }
         header {
             background: #ffffffcc;
@@ -35,11 +42,14 @@
             padding: 8px 12px;
             border-radius: 6px;
             transition: background-color 0.3s;
+            width: 100px; /* Fixed width for logout button */
+            text-align: center;
         }
         .top-right a:hover {
             background-color: #ff6333;
         }
-        .container {
+        .content {
+            flex: 1;
             padding: 30px;
             display: flex;
             flex-wrap: wrap;
@@ -58,12 +68,6 @@
         .card:hover {
             transform: translateY(-5px);
             box-shadow: 0 6px 25px rgba(0,0,0,0.15);
-        }
-        .card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 10px;
         }
         .card h3 {
             margin: 15px 0 10px;
@@ -91,7 +95,16 @@
             padding: 20px;
             font-size: 14px;
             color: #aaa;
+            background-color: transparent;
             margin-top: 40px;
+        }
+        footer a {
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -102,10 +115,9 @@
         <a href="/logout">Logout</a>
     </div>
 
-    <div class="container">
+    <div class="content">
         {% for hostel in hostels %}
         <div class="card">
-            <img src="{{ hostel['Image'] if hostel['Image'] != 'Not Available' else '/static/default_hostel.jpg' }}" alt="Hostel Image">
             <h3>{{ hostel['Hostel Name'] }}</h3>
             <p><strong>Location:</strong> {{ hostel['Location'] }}</p>
             <p><strong>Type:</strong> {{ hostel['Type'] }}</p>
@@ -115,6 +127,9 @@
         {% endfor %}
     </div>
 
-    <footer>&copy; 2025 HostelHub. All rights reserved.</footer>
+    <footer>
+        &copy; Made by Infinity Coders-HostelHub. All rights reserved. |
+        <a href="/about">About Us</a>
+    </footer>
 </body>
 </html>

@@ -4,12 +4,21 @@
     <meta charset="UTF-8">
     <title>Select College - HostelHub</title>
     <style>
-        body {
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
             margin: 0;
+            padding: 0;
+            height: 100%;
             font-family: 'Segoe UI', sans-serif;
             background: linear-gradient(135deg, #1e3c72, #2a5298);
             color: #fff;
+            display: flex;
+            flex-direction: column;
         }
+
         header {
             background: rgba(0, 0, 0, 0.2);
             padding: 20px;
@@ -18,40 +27,64 @@
             font-weight: bold;
             letter-spacing: 1px;
             backdrop-filter: blur(8px);
+            position: relative;
         }
+
         .top-right {
             position: absolute;
             right: 20px;
             top: 20px;
             display: flex;
             gap: 10px;
+            align-items: center;
         }
+
         .top-right a {
             text-decoration: none;
             font-weight: bold;
             background-color: #ff7f50;
             color: white;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border-radius: 6px;
             transition: background-color 0.3s;
+            width: 100px;  /* Fixed width of 100px */
+            text-align: center;
+            height: 40px;  /* Fixed height */
+            line-height: 20px;  /* Center text vertically */
+            display: flex;
+            align-items: center;
+            justify-content: center;  /* Center text horizontally */
         }
+
         .top-right a:hover {
             background-color: #ff6333;
         }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
         .container {
             max-width: 500px;
-            margin: 80px auto;
+            width: 100%;
             background: rgba(255, 255, 255, 0.1);
             padding: 30px;
             border-radius: 15px;
             backdrop-filter: blur(10px);
             box-shadow: 0 8px 32px rgba(0,0,0,0.2);
         }
+
         h2 {
             text-align: center;
             color: #fff;
             margin-bottom: 20px;
+            font-size: 24px;
         }
+
         select, button {
             width: 100%;
             padding: 12px;
@@ -60,10 +93,17 @@
             border: none;
             font-size: 16px;
         }
+
         select {
-            background-color: #ffffffc7;
+            background-color: #ffffffcc;
             color: #000;
         }
+
+        select:focus {
+            outline: none;
+            background-color: #ffffffee;
+        }
+
         button {
             background-color: #ff7f50;
             color: white;
@@ -71,34 +111,72 @@
             cursor: pointer;
             transition: background 0.3s;
         }
+
         button:hover {
             background-color: #ff6333;
         }
+
         footer {
-            margin-top: 50px;
             text-align: center;
+            padding: 20px 10px;
             color: rgba(255, 255, 255, 0.7);
             font-size: 14px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(8px);
+        }
+
+        footer a {
+            text-decoration: none;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            .top-right {
+                flex-direction: column;
+                top: 10px;
+                right: 10px;
+            }
         }
     </style>
 </head>
 <body>
-    <header>HostelHub - Select Your College</header>
-    <div class="top-right">
-        <a href="/logout">Logout</a>
+    <header>
+        HostelHub - Select Your College
+        <div class="top-right">
+            <a href="/logout">Logout</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="container">
+            <h2>Select College</h2>
+            <form method="POST">
+                <select name="college" required>
+                    {% for college in colleges %}
+                        <option value="{{ college }}">{{ college }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Show Hostels</button>
+            </form>
+        </div>
     </div>
 
-    <div class="container">
-        <h2>Select College</h2>
-        <form method="POST">
-            <select name="college" required>
-                {% for college in colleges %}
-                    <option value="{{ college }}">{{ college }}</option>
-                {% endfor %}
-            </select>
-            <button type="submit">Show Hostels</button>
-        </form>
-    </div>
-    <footer>&copy; 2025 HostelHub. All rights reserved.</footer>
+    <footer>
+        &copy; Made by Infinity Coders-HostelHub. All rights reserved. |
+        <a href="/about">About Us</a>
+    </footer>
 </body>
 </html>

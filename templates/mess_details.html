@@ -7,93 +7,143 @@
         body {
             margin: 0;
             font-family: 'Segoe UI', sans-serif;
-            background: #f0f2f5;
+            background: #eef2f7;
         }
+
         header {
-            background: #4b6cb7;
+            background: #3e8ef7;
             color: white;
             padding: 20px;
             text-align: center;
+            font-size: 24px;
+            font-weight: bold;
         }
-        nav {
-            width: 200px;
-            background: #2c3e50;
+
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #2f3e4d;
             height: 100vh;
+            padding: 30px 0;
+            color: white;
             position: fixed;
             top: 0;
             left: 0;
-            padding-top: 80px;
         }
-        nav a {
+
+        .sidebar a {
             display: block;
-            padding: 15px;
+            padding: 15px 30px;
             color: white;
             text-decoration: none;
-            transition: 0.3s;
+            transition: background 0.3s ease;
         }
-        nav a:hover {
-            background: #34495e;
+
+        .sidebar a:hover {
+            background-color: #3e8ef7;
         }
-        main {
-            margin-left: 220px;
-            padding: 20px;
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            width: calc(100% - 250px);
         }
+
         .card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            max-width: 600px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
         }
+
         h2 {
-            margin-bottom: 20px;
+            margin-top: 0;
+            color: #333;
         }
+
+        label {
+            font-weight: 500;
+            display: block;
+            margin-top: 10px;
+        }
+
         input, textarea, select {
             width: 100%;
             padding: 10px;
-            margin-top: 10px;
+            margin-top: 6px;
             margin-bottom: 15px;
             border: 1px solid #ccc;
-            border-radius: 6px;
+            border-radius: 8px;
+            font-size: 14px;
         }
+
         button {
-            background-color: #4b6cb7;
+            background-color: #3e8ef7;
             color: white;
             padding: 12px 20px;
             border: none;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
         }
+
+        button:hover {
+            background-color: #2f6fd9;
+        }
+
         table {
             width: 100%;
-            margin-top: 30px;
+            margin-top: 15px;
             border-collapse: collapse;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
         }
+
         th, td {
-            padding: 10px;
-            border: 1px solid #ccc;
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
         }
+
         th {
-            background-color: #ecf0f1;
+            background-color: #f0f4f8;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #3e8ef7;
+            color: white;
+            position: fixed;
+            bottom: 0;
+            left: 250px;
+            width: calc(100% - 250px);
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>HostelHub - Mess Details</h1>
-    </header>
+<header>HostelHub - Mess Details</header>
 
-    <nav>
-        <a href="{{ url_for('owner_dashboard') }}">Dashboard</a>
-        <a href="{{ url_for('add_hostel') }}">Add Hostel</a>
-        <a href="{{ url_for('attendance') }}">Manage Attendance</a>
-        <a href="{{ url_for('mess_details') }}">Mess Details</a>
-        <a href="{{ url_for('room_details') }}">Room Details</a>
-        <a href="{{ url_for('leave_details') }}">Leave Details</a>
-        <a href="{{ url_for('logout') }}">Logout</a>
-    </nav>
+<div class="container">
+    <div class="sidebar">
+        <h2 style="text-align:center;">HostelHub</h2>
+        <a href="{{ url_for('owner_dashboard') }}">🏠 Dashboard</a>
+        <a href="{{ url_for('add_hostel') }}">➕ Add Hostel</a>
+        <a href="{{ url_for('attendance') }}">📝 Manage Attendance</a>
+        <a href="{{ url_for('mess_details') }}">🍽️ Mess Details</a>
+        <a href="{{ url_for('room_details') }}">🛏️ Room Details</a>
+        <a href="{{ url_for('leave_details') }}">📅 Leave Details</a>
+        <a href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
 
-    <main>
+    <div class="main-content">
         <div class="card">
             <h2>Add Mess Details</h2>
             <form method="post">
@@ -125,7 +175,7 @@
         </div>
 
         {% if mess_details %}
-        <div class="card" style="margin-top: 30px;">
+        <div class="card">
             <h2>Your Mess Details</h2>
             <table>
                 <tr>
@@ -147,6 +197,12 @@
             </table>
         </div>
         {% endif %}
-    </main>
+    </div>
+</div>
+
+<div class="footer">
+    &copy; Made by Infinity Coders-HostelHub. All rights reserved.
+</div>
+
 </body>
 </html>

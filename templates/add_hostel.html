@@ -6,63 +6,97 @@
     <style>
         body {
             font-family: 'Segoe UI', sans-serif;
-            background: #f0f4f8;
+            background: linear-gradient(to right, #c9d6ff, #e2e2e2);
             margin: 0;
             padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
+
         .container {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
             max-width: 600px;
-            margin: 40px auto;
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in-out;
         }
+
         h2 {
             text-align: center;
-            color: #0077b6;
+            color: #023e8a;
+            margin-bottom: 20px;
         }
+
         label {
             display: block;
             margin-top: 16px;
-            font-weight: bold;
+            font-weight: 600;
+            color: #333;
         }
+
         input, select {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             margin-top: 6px;
-            border-radius: 8px;
+            border-radius: 10px;
             border: 1px solid #ccc;
+            font-size: 15px;
+            transition: border 0.3s ease;
         }
+
+        input:focus, select:focus {
+            border: 1px solid #0077b6;
+            outline: none;
+        }
+
         button {
             width: 100%;
-            padding: 12px;
+            padding: 14px;
             background-color: #0077b6;
             color: white;
             border: none;
-            border-radius: 12px;
-            margin-top: 24px;
+            border-radius: 14px;
+            margin-top: 28px;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
-            transition: background-color 0.3s ease;
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
+
         button:hover {
             background-color: #023e8a;
+            transform: scale(1.03);
         }
+
         .back {
             display: block;
             text-align: center;
             margin-top: 20px;
             color: #0077b6;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 600;
+            transition: color 0.3s ease;
         }
+
         .back:hover {
+            color: #023e8a;
             text-decoration: underline;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         @media (max-width: 600px) {
             .container {
+                padding: 24px;
                 margin: 20px;
-                padding: 16px;
             }
         }
     </style>
@@ -71,27 +105,27 @@
     <div class="container">
         <h2>Add New Hostel</h2>
         <form method="POST">
-            <label>Hostel Name</label>
-            <input type="text" name="hostel_name" required>
+            <label for="hostel_name">Hostel Name</label>
+            <input type="text" id="hostel_name" name="hostel_name" required>
 
-            <label>Location</label>
-            <input type="text" name="location" required>
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" required>
 
-            <label>Type</label>
-            <select name="type" required>
+            <label for="type">Type</label>
+            <select id="type" name="type" required>
                 <option value="Boys">Boys</option>
                 <option value="Girls">Girls</option>
                 <option value="Co-Ed">Co-Ed</option>
             </select>
 
-            <label>Phone Number</label>
-            <input type="text" name="phone" required>
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" name="phone" required>
 
-            <label>Email</label>
-            <input type="email" name="email">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
 
-            <label>Near College</label>
-            <input type="text" name="near_college" required>
+            <label for="near_college">Near College</label>
+            <input type="text" id="near_college" name="near_college" required>
 
             <button type="submit">Add Hostel</button>
         </form>

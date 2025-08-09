@@ -113,7 +113,6 @@ def recommend_hostels(college):
     filtered = df[df['Near College'] == college]
     return render_template('recommendations.html', hostels=filtered.to_dict(orient='records'))
 
-
 @app.route('/hostel/<hostel_name>', methods=['GET', 'POST'])
 def hostel_detail(hostel_name):
     if 'username' not in session:
@@ -143,9 +142,28 @@ def owner_dashboard():
     if 'username' not in session or session['role'] != 'owner':
         return redirect(url_for('home'))
 
+    # Fetch the hostels owned by the logged-in owner
     owner_name = session['username']
     owned_hostels = df[df['Hostel Owner Name'].str.lower() == owner_name.lower()]
     return render_template('owner_dashboard.html', hostels=owned_hostels.to_dict(orient='records'))
+
+
+@app.route('/delete_hostel/<hostel_name>', methods=['POST'])
+def delete_hostel(hostel_name):
+    if 'username' not in session or session['role'] != 'owner':
+        return redirect(url_for('home'))
+
+    # Read the existing hostel data
+    global df
+    df = pd.read_csv(HOSTEL_CSV)
+
+    # Remove the hostel from the DataFrame
+    df = df[df['Hostel Name'] != hostel_name]
+
+    # Save the updated DataFrame back to the CSV file
+    df.to_csv(HOSTEL_CSV, index=False)
+
+    return redirect(url_for('owner_dashboard'))
 
 
 @app.route('/logout')
@@ -160,6 +178,7 @@ def add_hostel():
         return redirect(url_for('home'))
 
     if request.method == 'POST':
+        # Collect hostel details from the form
         new_hostel = {
             "Hostel Name": request.form['hostel_name'],
             "Location": request.form['location'],
@@ -189,9 +208,16 @@ def add_hostel():
             "Monthly Rent (INR)": request.form['monthly_rent']
         }
 
+        # Read the existing data from the CSV
         global df
+        df = pd.read_csv(HOSTEL_CSV)
+
+        # Append the new hostel to the DataFrame
         df = pd.concat([df, pd.DataFrame([new_hostel])], ignore_index=True)
+
+        # Save the updated DataFrame back to the CSV file
         df.to_csv(HOSTEL_CSV, index=False)
+
         return redirect(url_for('owner_dashboard'))
 
     return render_template('add_hostel.html')
@@ -286,6 +312,11 @@ def room_details():
         records = []
 
     return render_template('room_details.html', records=records)
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
 
 @app.route('/leave_details', methods=['GET', 'POST'])
 def leave_details():

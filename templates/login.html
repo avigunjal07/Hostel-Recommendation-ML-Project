@@ -3,7 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>HostelHub - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -16,50 +21,76 @@
 
         .container {
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border-radius: 20px;
-            padding: 40px;
-            width: 350px;
+            padding: 40px 30px;
+            width: 380px;
             color: #fff;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            animation: fadeIn 0.7s ease-in-out;
         }
 
         h2 {
             text-align: center;
             margin-bottom: 30px;
-            font-weight: 600;
+            font-weight: 700;
+            font-size: 26px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            color: #444;
+            font-size: 14px;
+            pointer-events: none;
         }
 
         input, select {
             width: 100%;
-            padding: 10px;
-            margin: 10px 0 20px;
+            padding: 12px 12px 12px 36px;
             border: none;
             border-radius: 10px;
-            outline: none;
-            background: rgba(255, 255, 255, 0.2);
-            color: #fff;
+            background: rgba(255, 255, 255, 0.3);
+            color: #000;
             font-size: 16px;
+            font-weight: 500;
         }
 
         input::placeholder {
-            color: #ddd;
+            color: #444;
+        }
+
+        input:focus {
+            background: rgba(255,255,255,0.6);
+            outline: none;
+        }
+
+        select {
+            color: #333;
         }
 
         button {
             width: 100%;
             padding: 12px;
-            background-color: #4c6ef5;
+            background: linear-gradient(to right, #43cea2, #185a9d);
             color: white;
             font-size: 16px;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: 0.3s ease;
+            font-weight: bold;
+            transition: background 0.3s ease-in-out;
         }
 
         button:hover {
-            background-color: #3b5bdb;
+            background: linear-gradient(to right, #11998e, #0c3c91);
         }
 
         .links {
@@ -71,6 +102,29 @@
             color: #fff;
             text-decoration: underline;
             font-size: 14px;
+            font-weight: 600;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                width: 90%;
+                padding: 30px 20px;
+            }
+
+            input, select {
+                padding: 10px 10px 10px 34px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 10px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -78,13 +132,22 @@
     <div class="container">
         <h2>HostelHub Login</h2>
         <form action="/login" method="POST">
-            <select name="role" required>
-                <option value="" disabled selected>Select Role</option>
-                <option value="user">User</option>
-                <option value="owner">Hostel Owner</option>
-            </select>
-            <input type="text" name="username" placeholder="Username" required />
-            <input type="password" name="password" placeholder="Password" required />
+            <div class="input-group">
+                <i class="fas fa-user-tag"></i>
+                <select name="role" required>
+                    <option value="" disabled selected>Select Role</option>
+                    <option value="user">User</option>
+                    <option value="owner">Hostel Owner</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" name="username" placeholder="Username" required />
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" name="password" placeholder="Password" required />
+            </div>
             <button type="submit">Login</button>
         </form>
         <div class="links">
